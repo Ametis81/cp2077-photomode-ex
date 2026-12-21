@@ -13,8 +13,8 @@ namespace App
 class RecordNames
 {
 public:
-    template<class Hash>
-    void Load(const std::filesystem::path& aRoot, Hash aHash)
+    template<class Hash, class Wanted>
+    void Load(const std::filesystem::path& aRoot, Hash aHash, Wanted aWanted)
     {
         namespace fs = std::filesystem;
         std::error_code ec;
@@ -39,7 +39,10 @@ public:
                 auto key = Key(line);
                 if (key.empty())
                     continue;
-                auto [entry, added] = m_names.try_emplace(aHash(key), key);
+                auto id = aHash(key);
+                if (!aWanted(id))
+                    continue;
+                auto [entry, added] = m_names.try_emplace(id, key);
                 if (!added && entry->second != key)
                     entry->second.clear(); // Ambiguous ID
             }

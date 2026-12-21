@@ -15,6 +15,9 @@ jobs:
           submodules: recursive
           persist-credentials: false
       - uses: xmake-io/github-action-setup-xmake@v1
+      - name: Test record name recovery
+        shell: bash
+        run: g++ -std=c++20 -Wall -Wextra -Werror tests/RecordNames.cpp -o record-tests.exe && ./record-tests.exe
       - name: Build release DLL
         run: |
           xmake f -y -m release -a x64
@@ -22,6 +25,6 @@ jobs:
           xmake build -y PhotoModeEx
       - uses: actions/upload-artifact@v4
         with:
-          name: PhotoModeEx-Test15
+          name: PhotoModeEx-NPV
           path: build/**/PhotoModeEx.dll
           if-no-files-found: error

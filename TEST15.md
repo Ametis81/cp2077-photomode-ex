@@ -1,4 +1,4 @@
-# PhotoModeEx Test 15 for Cyberpunk 2077 2.51
+# PhotoModeEx name recovery for Cyberpunk 2077 2.51
 
 Based on psiberx/cp2077-photomode-ex at 0cee526. Use matching 1.5.2 scripts.
 The test changes custom character registration only. Inventory and pose filters are unchanged.
@@ -24,7 +24,7 @@ Look for PhotoModeEx.dll under build. The workflow produces a DLL artifact as we
 
 1. Close the game. Replace only red4ext/plugins/PhotoModeEx/PhotoModeEx.dll.
 2. Start the game without CET edits. Check the newest PhotoModeEx log for
-   "Test 15 recovered" and "Skipping unresolved". Check registered names for the installed NPCs.
+   "Recovered" and "Skipping unresolved". Check registered names for the installed NPCs.
 3. Confirm the names and icons in Photo Mode, then spawn one custom character.
    Verify a standard NPC and a previously working custom NPC too.
 4. For the separate Test 13, compare the sniper category before and after adding a
