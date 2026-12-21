@@ -1,4 +1,6 @@
 #include "PhotoModeExService.hpp"
+#include "App/Environment.hpp"
+#include "RecordNames.hpp"
 #include "Red/EngineConfig.hpp"
 #include "Red/TweakDB.hpp"
 
@@ -167,6 +169,13 @@ void App::PhotoModeExService::OnLoadTweakDB()
 
     Core::SortedMap<std::string, Red::Handle<Red::gamedataCharacter_Record>> addedCharacterRecords;
 
+    RecordNames names;
+    bool indexed = false;
+    unsigned recovered = 0;
+    const auto key = [](Red::TweakDBID id) {
+        return Red::TweakDBID(id.name.hash, id.name.length).value;
+    };
+
     for (const auto& characterRecord : Red::GetRecords<Red::gamedataCharacter_Record>())
     {
         auto characterID = characterRecord->recordID;
@@ -179,7 +188,7 @@ void App::PhotoModeExService::OnLoadTweakDB()
         if (persistentName != "PhotomodePuppet")
             continue;
 
-        auto characterStr = Red::ToStringDebug(characterID);
+        std::string characterStr = Red::ToStringDebug(characterID).c_str();
         auto templatePath = Red::GetFlat<Red::ResourcePath>({characterID, ".entityTemplatePath"});
 
         if (!depot->ResourceExists(templatePath))
@@ -194,8 +203,31 @@ void App::PhotoModeExService::OnLoadTweakDB()
             continue;
         }
 
-        addedCharacterRecords[characterStr.c_str()] = characterRecord;
+        // Both Photo Mode lists require real names, including the literal .icon suffix.
+        if (characterStr.empty() || characterStr.starts_with("<TDBID:") ||
+            Red::TweakDBID(characterStr.c_str()) != characterID)
+        {
+            if (!indexed)
+            {
+                names.Load(Env::GameDir() / L"r6" / L"tweaks", [&](std::string_view name) {
+                    return key(Red::TweakDBID(name.data(), name.size()));
+                });
+                indexed = true;
+            }
+
+            auto candidate = names.Find(key(characterID));
+            if (candidate.empty() || Red::TweakDBID(candidate.c_str()) != characterID)
+            {
+                LogWarning("Skipping unresolved Photo Mode character '{}'.", characterStr.c_str());
+                continue;
+            }
+            characterStr = candidate;
+            ++recovered;
+        }
+        addedCharacterRecords[characterStr] = characterRecord;
     }
+
+    LogInfo("Test 15 recovered {} Photo Mode character names from TweakXL.", recovered);
 
     for (const auto& [characterStr, characterRecord] : addedCharacterRecords)
     {
