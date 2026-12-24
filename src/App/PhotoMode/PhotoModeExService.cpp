@@ -1,6 +1,6 @@
 #include "PhotoModeExService.hpp"
-#include "Red/EngineConfig.hpp"
-#include "Red/TweakDB.hpp"
+#include "Red/Shared/EngineConfig.hpp"
+#include "Red/Shared/TweakDB.hpp"
 
 namespace
 {
