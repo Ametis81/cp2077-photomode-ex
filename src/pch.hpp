@@ -34,11 +34,14 @@
 #include <RED4ext/Scripting/Natives/Generated/ent/EntityTemplate.hpp>
 #include <RED4ext/Scripting/Natives/Generated/ent/IComponent.hpp>
 #include <RED4ext/Scripting/Natives/Generated/ent/ITransformBinding.hpp>
+#include <RED4ext/Scripting/Natives/Generated/ent/LookAtAddEvent.hpp>
 #include <RED4ext/Scripting/Natives/Generated/ent/SimpleColliderComponent.hpp>
 #include <RED4ext/Scripting/Natives/Generated/ent/SlotComponent.hpp>
 #include <RED4ext/Scripting/Natives/Generated/ent/VisualTagsSchema.hpp>
+#include <RED4ext/Scripting/Natives/Generated/game/Component.hpp>
 #include <RED4ext/Scripting/Natives/Generated/game/IPersistencySystem.hpp>
 #include <RED4ext/Scripting/Natives/Generated/game/ITransactionSystem.hpp>
+#include <RED4ext/Scripting/Natives/Generated/game/Object.hpp>
 #include <RED4ext/Scripting/Natives/Generated/game/PersistentState.hpp>
 #include <RED4ext/Scripting/Natives/Generated/game/PhotoModeAttachmentSlotsListener.hpp>
 #include <RED4ext/Scripting/Natives/Generated/game/PhotoModeSystem.hpp>

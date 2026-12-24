@@ -3,7 +3,6 @@
 #include "App/Migration.hpp"
 #include "App/PhotoMode/PhotoModeExService.hpp"
 #include "App/PhotoMode/PhotoModeNpcPatch.hpp"
-#include "App/Project.hpp"
 #include "Core/Foundation/LocaleProvider.hpp"
 #include "Core/Foundation/RuntimeProvider.hpp"
 #include "Support/MinHook/MinHookProvider.hpp"
